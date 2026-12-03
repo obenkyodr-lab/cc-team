@@ -28,3 +28,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+This Software includes portions derived from cc-company
+(https://github.com/Shin-sibainu/cc-company), which is licensed under the
+MIT License. Those portions remain subject to the MIT License. See
+THIRD_PARTY_NOTICES.md for the original copyright notice and license text.

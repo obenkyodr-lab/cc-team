@@ -194,3 +194,9 @@ APIキー・パスワード・秘密鍵などの認証情報をファイルや�
 | [docs/mcp.md](docs/mcp.md) | Gmail・Google Calendar連携の手順、接続エラー時の再接続方法 |
 | [docs/examples.md](docs/examples.md) | 具体的な使い方の例 |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | うまく指示が伝わらないときのコツ |
+
+---
+
+## 謝辞
+
+cc-team は、[cc-company](https://github.com/Shin-sibainu/cc-company)（MIT License）の考え方を参考にして作りました。cc-company 由来の部分の著作権表示とライセンス文は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にあります。
