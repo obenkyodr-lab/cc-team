@@ -86,7 +86,7 @@ Claude Code で以下の2つのコマンドを実行する（GitHubのURL・リ�
     └── notes/                 ← 読書メモ・記事要約・人脈メモ
 ```
 
-運用しながら「PM部署を追加して」「研究エージェントを追加して」と話しかけると、必要なフォルダが追加されていく。
+運用しながら「データ解析エージェントを追加して」「研究エージェントを追加して」と話しかけると、必要なフォルダが追加されていく。
 
 ---
 
@@ -105,8 +105,7 @@ Claude Code で以下の2つのコマンドを実行する（GitHubのURL・リ�
 | 研究デザイン・RQ設計 | `agents/designer/` | `agents/designer/CLAUDE.md` |
 | 論文執筆 | `agents/author/` | `agents/author/CLAUDE.md` |
 | 査読・コメント対応 | `agents/reviewer/` | `agents/reviewer/CLAUDE.md` |
-| 優先順位・進捗管理 | `pm/` | `pm/CLAUDE.md` |
-| 経費・請求書管理 | `finance/` | `finance/CLAUDE.md` |
+| 締め切り・進捗の確認 | 秘書（`secretary/todos/` の `期限:`） | `secretary/CLAUDE.md` |
 | 個人メモ・学習・動画要約 | `ceo/` | `ceo/CLAUDE.md` |
 | 研究案件・個別プロジェクト | `projects/[研究名]/` | `projects/CLAUDE.md` |
 
