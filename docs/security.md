@@ -62,6 +62,8 @@ v1.4.1 以前は `Read([CWD]/.team/**)`（`/Users/...` の形）と `Write(...)`
 | `mcp__claude_ai_Gmail__trash_message` / `trash_thread` / `delete_label` | Claude Code純正Gmail連携でのメール削除・ゴミ箱移動を禁止 |
 | `mcp__gmail-team__gmail_delete_email` / `gmail_move_to_trash` / `gmail_batch_delete` / `gmail_batch_move_to_trash` | `@monsoft/mcp-gmail` 経由でのメール削除・ゴミ箱移動を禁止 |
 
+> **注意：** Gmail の禁止ルールが効くのは、上の2つの接続名だけです。別の名前で Gmail を接続している場合は、その接続の削除・ゴミ箱移動ツール名を `.claude/settings.json` の `deny` に追加してください。
+
 ---
 
 ## サンドボックス設定（sandbox）

@@ -32,17 +32,17 @@
 │   └── logs/
 ├── operations/             ← 日常業務フォルダ（常設）
 │   ├── CLAUDE.md
-│   ├── minutes/            ← 議事録（日常業務選択時）
+│   ├── minutes/            ← 議事録（常設）
 │   │   └── CLAUDE.md
-│   └── mail/               ← メール（日常業務選択時）
+│   └── mail/               ← メール（常設）
 │       └── CLAUDE.md
 ├── projects/               ← 研究・個別案件フォルダ（常設）
 │   └── CLAUDE.md
 └── agents/                 ← エージェントフォルダ（常設）
     ├── CLAUDE.md
-    ├── abstract/           ← 学会抄録（学会発表・研究選択時）
+    ├── abstract/           ← 学会抄録（常設）
     │   └── CLAUDE.md
-    └── slide/              ← スライド（学会発表・研究選択時）
+    └── slide/              ← スライド（常設）
         └── CLAUDE.md
 ```
 

@@ -60,7 +60,9 @@
 │   │   └── YYYY-MM-DD.md
 │   ├── notes/
 │   └── logs/
-│       └── YYYY-MM.md                 ← 簡潔なセッションログ
+│       └── YYYY-MM/                   ← 月ごとのフォルダ
+│           ├── YYYY-MM-DD.md          ← 簡潔なセッションログ（日ごと）
+│           └── _index.md              ← 日付ごとの1行まとめ
 ├── operations/                        ← 常設（必ず作成）
 │   ├── CLAUDE.md
 │   ├── minutes/                       ← 常設（必ず作成）
@@ -95,74 +97,28 @@
 **生成手順:**
 
 1. 今日のカレントディレクトリのフルパスを取得する（`pwd` 相当）。以降 `[CWD]` と表記する
-2. `.claude/` ディレクトリを作成し、`.claude/settings.json` を以下の内容で生成する:
+2. `.team/` と `.claude/settings.json` の生成順に注意する。`settings.json` はサンドボックスを有効にし、作った直後から Bash の書き込みが制限されることがあるため、**必ず最後（手順9c）に作る**
 
-```json
-{
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "DATE=$(date '+%Y-%m-%d'); case $(date '+%u') in 1) D=月 ;; 2) D=火 ;; 3) D=水 ;; 4) D=木 ;; 5) D=金 ;; 6) D=土 ;; 7) D=日 ;; esac; python3 \"[CWD]/.team/scripts/todo_carryover.py\" \"[CWD]/.team/secretary/todos\" \"$DATE\" \"$D\" >> \"[CWD]/.team/secretary/logs/todo_carryover.log\" 2>&1"
-          }
-        ]
-      }
-    ]
-  },
-  "permissions": {
-    "allow": [
-      "Read(.team/**)",
-      "Edit(.team/**)",
-      "Bash(mkdir [CWD]/.team/**)",
-      "Bash(mkdir -p [CWD]/.team/**)",
-      "Bash(mv [CWD]/.team/**)"
-    ],
-    "additionalDirectories": [
-      "[CWD]/.team"
-    ],
-    "deny": [
-      "Read(**/.env)",
-      "Bash(rm *)",
-      "Bash(rm -rf *)",
-      "Bash(rm -r*)",
-      "Bash(rmdir *)",
-      "Bash(unlink *)",
-      "Bash(sudo *)",
-      "Bash(chmod 777 *)",
-      "Bash(dd *)",
-      "Bash(mkfs *)",
-      "Bash(curl * | bash)",
-      "Bash(wget * | bash)",
-      "Bash(git push --force *)",
-      "Bash(killall *)",
-      "mcp__claude_ai_Gmail__trash_message",
-      "mcp__claude_ai_Gmail__trash_thread",
-      "mcp__claude_ai_Gmail__delete_label",
-      "mcp__gmail-team__gmail_delete_email",
-      "mcp__gmail-team__gmail_move_to_trash",
-      "mcp__gmail-team__gmail_batch_delete",
-      "mcp__gmail-team__gmail_batch_move_to_trash"
-    ]
-  },
-  "sandbox": {
-    "enabled": true,
-    "autoAllowBashIfSandboxed": true,
-    "allowUnsandboxedCommands": false,
-    "network": {
-      "allowedDomains": [
-        "github.com",
-        "*.npmjs.org",
-        "registry.yarnpkg.com"
-      ]
-    }
-  }
-}
-```
+3. `.team/` ディレクトリを作成
+3a. `.team/0_inbox/` ディレクトリを作成する（ユーザーがファイルを投入するトレイ）
+3b. `.team/0_inbox/trash/` ディレクトリを作成する（削除対象ファイルの退避先。「ファイル削除ルール」参照）
+4. `.team/CLAUDE.md` を、`references/claude-md-template.md` のひな形から作る。`{{...}}` の埋め方は、ひな形の「埋める項目の一覧」に従う（質問1・2の答え、今日の日付。業務を足したときの欄は、最初は空のまま）
+5. 秘書室のフォルダ `secretary/` を作り、その中に `todos/`・`notes/`・`logs/` を作る
+6. `secretary/CLAUDE.md` を、`references/operations.md` の末尾にある秘書室のひな形から作る
+7. 今日の日付で `secretary/todos/YYYY-MM-DD.md` を作成
+7a. `references/operations.md` の reminders.md テンプレートから `secretary/reminders.md` を生成
+8. `operations/`、`projects/`、`agents/` を常設フォルダとして作成し、各 `CLAUDE.md` を生成する
+9. 以下のサブフォルダをすべて常設で作成する（Q2 の回答に関わらず必ず作成）:
+   - `operations/minutes/`、`operations/minutes/CLAUDE.md`、`operations/minutes/logs/`
+   - `operations/mail/`、`operations/mail/CLAUDE.md`、`operations/mail/logs/`
+   - `agents/abstract/`、`agents/abstract/CLAUDE.md`、`agents/abstract/logs/`
+   - `agents/slide/`、`agents/slide/CLAUDE.md`、`agents/slide/logs/`
 
-2a. `.team/scripts/` ディレクトリを作成し、`.team/scripts/todo_carryover.py` を以下の内容で生成する（実行権限は不要）。
+   - `ceo/`、`ceo/CLAUDE.md`、`ceo/videos/`、`ceo/videos/_index.md`、`ceo/notes/`
+9a. `projects/` 配下にダミープロジェクト `project-a/`、`project-b/` を作成し、それぞれに以下を生成する（ユーザーが実案件を始めたら自由にリネーム・追加・削除依頼してよい旨を完了メッセージで伝える）:
+   - `overview.md`（雛形。「これはダミープロジェクトです。実際の案件が始まったらフォルダ名を変更するか、新規プロジェクトフォルダを作成してください。」という一文＋目的・進捗・期限の空欄項目）
+   - `log.md`（雛形。「## YYYY-MM-DD」の空セクションのみ）
+9b. `.team/scripts/` ディレクトリを作成し、`.team/scripts/todo_carryover.py` を以下の内容で生成する（実行権限は不要）。
    - **背景（2026-09-07判明の事故を踏まえた対応）**：上記フックが「その日最初のメッセージ」で先回りして空のTODOスケルトンを作ってしまうため、Claude が後から「前日の未完了タスクを引き継ごう」としても「ファイルは既に存在する」と判断して引き継ぎをスキップしてしまう事故が起きた。このスクリプトをフックから直接呼び出すことで、ファイル作成そのものに前日引き継ぎを組み込み、Claude の記憶・判断に依存しない構造にする
 
 ```python
@@ -298,25 +254,73 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-3. `.team/` ディレクトリを作成
-3a. `.team/0_inbox/` ディレクトリを作成する（ユーザーがファイルを投入するトレイ）
-3b. `.team/0_inbox/trash/` ディレクトリを作成する（削除対象ファイルの退避先。「ファイル削除ルール」参照）
-4. `.team/CLAUDE.md` を、`references/claude-md-template.md` のひな形から作る。`{{...}}` の埋め方は、ひな形の「埋める項目の一覧」に従う（質問1・2の答え、今日の日付。業務を足したときの欄は、最初は空のまま）
-5. 秘書室のフォルダ `secretary/` を作り、その中に `todos/`・`notes/`・`logs/` を作る
-6. `secretary/CLAUDE.md` を、`references/operations.md` の末尾にある秘書室のひな形から作る
-7. 今日の日付で `secretary/todos/YYYY-MM-DD.md` を作成
-7a. `references/operations.md` の reminders.md テンプレートから `secretary/reminders.md` を生成
-8. `operations/`、`projects/`、`agents/` を常設フォルダとして作成し、各 `CLAUDE.md` を生成する
-9. 以下のサブフォルダをすべて常設で作成する（Q2 の回答に関わらず必ず作成）:
-   - `operations/minutes/`、`operations/minutes/CLAUDE.md`、`operations/minutes/logs/`
-   - `operations/mail/`、`operations/mail/CLAUDE.md`、`operations/mail/logs/`
-   - `agents/abstract/`、`agents/abstract/CLAUDE.md`、`agents/abstract/logs/`
-   - `agents/slide/`、`agents/slide/CLAUDE.md`、`agents/slide/logs/`
+9c. **最後に**、`.claude/` ディレクトリを作成し、`.claude/settings.json` を以下の内容で生成する:
 
-   - `ceo/`、`ceo/CLAUDE.md`、`ceo/videos/`、`ceo/videos/_index.md`、`ceo/notes/`
-9a. `projects/` 配下にダミープロジェクト `project-a/`、`project-b/` を作成し、それぞれに以下を生成する（ユーザーが実案件を始めたら自由にリネーム・追加・削除依頼してよい旨を完了メッセージで伝える）:
-   - `overview.md`（雛形。「これはダミープロジェクトです。実際の案件が始まったらフォルダ名を変更するか、新規プロジェクトフォルダを作成してください。」という一文＋目的・進捗・期限の空欄項目）
-   - `log.md`（雛形。「## YYYY-MM-DD」の空セクションのみ）
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DATE=$(date '+%Y-%m-%d'); case $(date '+%u') in 1) D=月 ;; 2) D=火 ;; 3) D=水 ;; 4) D=木 ;; 5) D=金 ;; 6) D=土 ;; 7) D=日 ;; esac; python3 \"[CWD]/.team/scripts/todo_carryover.py\" \"[CWD]/.team/secretary/todos\" \"$DATE\" \"$D\" >> \"[CWD]/.team/secretary/logs/todo_carryover.log\" 2>&1"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Read(.team/**)",
+      "Edit(.team/**)",
+      "Bash(mkdir [CWD]/.team/**)",
+      "Bash(mkdir -p [CWD]/.team/**)",
+      "Bash(mv [CWD]/.team/**)"
+    ],
+    "additionalDirectories": [
+      "[CWD]/.team"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Bash(rm *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -r*)",
+      "Bash(rmdir *)",
+      "Bash(unlink *)",
+      "Bash(sudo *)",
+      "Bash(chmod 777 *)",
+      "Bash(dd *)",
+      "Bash(mkfs *)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | bash)",
+      "Bash(git push --force *)",
+      "Bash(killall *)",
+      "mcp__claude_ai_Gmail__trash_message",
+      "mcp__claude_ai_Gmail__trash_thread",
+      "mcp__claude_ai_Gmail__delete_label",
+      "mcp__gmail-team__gmail_delete_email",
+      "mcp__gmail-team__gmail_move_to_trash",
+      "mcp__gmail-team__gmail_batch_delete",
+      "mcp__gmail-team__gmail_batch_move_to_trash"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "*.npmjs.org",
+        "registry.yarnpkg.com"
+      ]
+    }
+  }
+}
+```
+
 10. 完了メッセージに以下を追加する: 「💡 **専門エージェントの追加**: データ解析・論文要約・研究デザインなどの専門エージェントをいつでも追加できます。『解析エージェントを追加して』と話しかけてください。」
 
 **完了メッセージ:**
@@ -608,7 +612,7 @@ Claude には `.team/` 内であってもファイルの削除権限を与えな
 
 ### Gmail の削除禁止
 
-- Gmail 連携時、メール・スレッドの **削除（delete）・ゴミ箱移動（trash）操作は一切行わない**。該当する MCP ツールは `settings.json` の `deny` でブロックされている
+- Gmail 連携時、メール・スレッドの **削除（delete）・ゴミ箱移動（trash）操作は一切行わない**。該当する MCP ツールは `settings.json` の `deny` でブロックされている。ただし `deny` が効くのは列挙した接続名だけで、別の名前で追加した Gmail 接続のツールは対象外。その場合もこのルールに従い、削除・ゴミ箱移動はしない
 - ユーザーが「メール削除して」「ゴミ箱に入れて」と言った場合も、Gmail 上では削除せず「アーカイブ」「未読/既読の変更」「ラベル付け」など削除以外の操作で代替できないか確認する
 - 代替できない場合は「Gmail自体の削除はcc-teamの方針で行えません。手動でお願いします」と伝える
 
